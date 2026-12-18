@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Result Details | DIMR</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <!-- Search -->
+    <form method="POST" class="text-center mb-4">
+        {% csrf_token %}
+        <input type="number" name="roll_id" placeholder="Enter Roll ID" required
+               class="form-control w-25 d-inline">
+        <button class="btn btn-primary">Check Result</button>
+    </form>
+
+    {% if student %}
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white text-center">
+            🎓 Student Result Details
+        </div>
+
+        <div class="card-body">
+            <p><strong>Student Name:</strong> {{ student.name }}</p>
+            <p><strong>Roll ID:</strong> {{ student.roll_id }}</p>
+            <p><strong>Class:</strong> {{ student.student_class }}</p>
+
+            <table class="table table-bordered text-center mt-4">
+                <thead class="table-secondary">
+                    <tr>
+                        <th>#</th>
+                        <th>Subject</th>
+                        <th>Marks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in results %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ r.subject.name }}</td>
+                        <td>{{ r.marks }}</td>
+                    </tr>
+                    {% endfor %}
+                    <tr>
+                        <th colspan="2">Total Marks</th>
+                        <th>{{ total_marks }} out of {{ results|length|add:"0"|mul:100 }}</th>
+                    </tr>
+                    <tr>
+                        <th colspan="2">Percentage</th>
+                        <th>{{ percentage }}%</th>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="text-center">
+                <button onclick="window.print()" class="btn btn-outline-primary">
+                    🖨 Print
+                </button>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

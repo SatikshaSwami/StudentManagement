@@ -1,0 +1,34 @@
+{% load static %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-red shadow">
+    <div class="container-fluid">
+         <a class="navbar-brand d-flex align-items-center" href="{% url 'index' %}">
+            
+            <!-- Logo LEFT -->
+            <img src="{% static 'images/DimrLogo.png' %}"
+                 alt="DIMR Logo"
+                 class="me-3"
+                 height="90">
+
+            <!-- Text RIGHT -->
+            <div class="text-white">
+                <h6 class="mb-0">Shri. Khanderai Pratishthan's</h6>
+                <h5 class="mb-0 fw-bold">
+                    DNYANSAGAR INSTITUTE OF MANAGEMENT & RESEARCH
+                </h5>
+                <p class="mb-0 small">
+                    Approved by AICTE, New Delhi, Affiliated to Savitribai Phule Pune University
+                </p>
+                <p class="mb-0 small fw-semibold">
+                    MBA – 612010110 | MCA – 612024110 | (+91) 7767800401-10
+                </p>
+            </div>
+
+        </a>
+        <div class="d-flex ms-auto">
+        
+
+            <a class="btn btn-outline-warning me-2 " href="{% url 'admin_dashboard' %}"><i class="fas fa-home"></i> Dashboard</a>
+            <a class="btn btn-outline-warning me-2" href="{% url 'admin_logout' %}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </div>
+</nav>

@@ -1,0 +1,21 @@
+/* ===============================
+   RED NAVBAR – PROFESSIONAL LOOK
+   =============================== */
+
+.bg-red {
+    background-color: #fed326; /* Dark institute red */
+}
+
+/* Navbar links */
+.navbar-dark .nav-link {
+    color: #ffffff;
+}
+
+.navbar-dark .nav-link:hover {
+    color: #ffd6d6;
+}
+
+/* Active menu item */
+.navbar-dark .nav-link.active {
+    border-bottom: 2px solid #ffffff;
+}
